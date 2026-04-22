@@ -1,0 +1,966 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🍉 FruitViet – Hoa Quả Tươi Ngon Mỗi Ngày</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green: #1a6b2e;
+      --green-light: #2d9e47;
+      --yellow: #f5c518;
+      --orange: #f47c20;
+      --red: #e63946;
+      --cream: #fdf8f0;
+      --brown: #5c3d1e;
+      --white: #ffffff;
+      --shadow: 0 8px 32px rgba(26,107,46,0.13);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: #2d2d2d;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, var(--green) 0%, #0f3d1a 100%);
+      color: white;
+      padding: 0 2rem;
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    .header-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; font-weight: 900;
+      letter-spacing: -1px;
+    }
+    .logo span { color: var(--yellow); }
+    nav a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none; margin-left: 1.8rem;
+      font-weight: 600; font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--yellow); }
+    .cart-btn {
+      background: var(--yellow); color: var(--brown);
+      border: none; border-radius: 25px; padding: 8px 20px;
+      font-weight: 700; cursor: pointer; font-size: 0.9rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .cart-btn:hover { transform: scale(1.05); box-shadow: 0 4px 15px rgba(245,197,24,0.4); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #0f3d1a 0%, var(--green) 40%, #1d8f3a 100%);
+      color: white; text-align: center;
+      padding: 5rem 2rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -60px; right: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(245,197,24,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-emoji {
+      font-size: 4rem; margin-bottom: 1rem;
+      display: block;
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 900; line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .hero h1 span { color: var(--yellow); }
+    .hero p {
+      font-size: 1.15rem; opacity: 0.9;
+      max-width: 540px; margin: 0 auto 2rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--yellow); color: var(--brown);
+      padding: 14px 36px; border-radius: 50px;
+      font-weight: 700; font-size: 1rem;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: all 0.25s;
+      box-shadow: 0 4px 20px rgba(245,197,24,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(245,197,24,0.5); }
+    .btn-outline {
+      background: transparent; color: white;
+      padding: 14px 36px; border-radius: 50px;
+      font-weight: 700; font-size: 1rem;
+      text-decoration: none; border: 2px solid rgba(255,255,255,0.5);
+      transition: all 0.25s; cursor: pointer;
+    }
+    .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+    /* ── BADGES ── */
+    .badges {
+      background: var(--yellow);
+      padding: 0.8rem 2rem;
+    }
+    .badges-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+    }
+    .badge {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-weight: 700; color: var(--brown); font-size: 0.9rem;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 4rem 2rem; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; font-weight: 900;
+      color: var(--green); text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .section-sub {
+      text-align: center; color: #777;
+      margin-bottom: 2.5rem; font-size: 1rem;
+    }
+
+    /* ── PRODUCT GRID ── */
+    .products { background: #fff; }
+    .filter-tabs {
+      display: flex; gap: 0.7rem; justify-content: center;
+      margin-bottom: 2.5rem; flex-wrap: wrap;
+    }
+    .tab {
+      padding: 8px 22px; border-radius: 25px;
+      border: 2px solid #e0e0e0; background: #f9f9f9;
+      font-weight: 600; font-size: 0.9rem; cursor: pointer;
+      transition: all 0.2s; color: #555;
+    }
+    .tab.active, .tab:hover {
+      background: var(--green); color: white; border-color: var(--green);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--cream); border-radius: 18px;
+      overflow: hidden; box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(26,107,46,0.2); }
+    .card-img {
+      width: 100%; height: 180px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+      position: relative; overflow: hidden;
+    }
+    .card-img.bg1 { background: linear-gradient(135deg, #fff3e0, #ffe0b2); }
+    .card-img.bg2 { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); }
+    .card-img.bg3 { background: linear-gradient(135deg, #fce4ec, #f8bbd0); }
+    .card-img.bg4 { background: linear-gradient(135deg, #e3f2fd, #bbdefb); }
+    .card-img.bg5 { background: linear-gradient(135deg, #f3e5f5, #e1bee7); }
+    .card-img.bg6 { background: linear-gradient(135deg, #fff8e1, #ffecb3); }
+    .card-img.bg7 { background: linear-gradient(135deg, #e8f5e9, #a5d6a7); }
+    .card-img.bg8 { background: linear-gradient(135deg, #fbe9e7, #ffccbc); }
+    .card-badge {
+      position: absolute; top: 10px; right: 10px;
+      background: var(--red); color: white;
+      font-size: 0.72rem; font-weight: 700;
+      padding: 3px 10px; border-radius: 12px;
+    }
+    .card-origin {
+      position: absolute; bottom: 10px; left: 10px;
+      background: rgba(0,0,0,0.5); color: white;
+      font-size: 0.72rem; font-weight: 600;
+      padding: 3px 10px; border-radius: 12px;
+    }
+    .card-body { padding: 1rem 1.2rem 1.2rem; }
+    .card-name { font-weight: 700; font-size: 1.05rem; color: #2d2d2d; }
+    .card-desc { font-size: 0.83rem; color: #888; margin: 4px 0 10px; line-height: 1.4; }
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .price { font-weight: 800; color: var(--green); font-size: 1.1rem; }
+    .price small { font-size: 0.75rem; font-weight: 600; color: #aaa; }
+    .add-btn {
+      background: var(--green-light); color: white;
+      border: none; border-radius: 50%; width: 36px; height: 36px;
+      font-size: 1.3rem; cursor: pointer; display: flex;
+      align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+    .add-btn:hover { background: var(--green); transform: scale(1.15); }
+
+    /* ── CART SIDEBAR ── */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+      z-index: 200; display: none;
+    }
+    .overlay.open { display: block; }
+    .cart-sidebar {
+      position: fixed; top: 0; right: -420px; width: 400px; height: 100vh;
+      background: white; z-index: 300; box-shadow: -4px 0 30px rgba(0,0,0,0.15);
+      display: flex; flex-direction: column;
+      transition: right 0.35s cubic-bezier(.4,0,.2,1);
+    }
+    .cart-sidebar.open { right: 0; }
+    .cart-header {
+      padding: 1.5rem; border-bottom: 1px solid #eee;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .cart-header h2 { font-size: 1.3rem; font-weight: 800; color: var(--green); }
+    .close-btn {
+      background: none; border: none; font-size: 1.5rem;
+      cursor: pointer; color: #999; transition: color 0.2s;
+    }
+    .close-btn:hover { color: var(--red); }
+    .cart-items { flex: 1; overflow-y: auto; padding: 1rem; }
+    .cart-empty {
+      text-align: center; padding: 3rem 1rem;
+      color: #bbb; font-size: 1rem;
+    }
+    .cart-item {
+      display: flex; gap: 0.8rem; align-items: center;
+      background: var(--cream); border-radius: 12px;
+      padding: 0.8rem; margin-bottom: 0.7rem;
+    }
+    .cart-item-emoji { font-size: 2.2rem; }
+    .cart-item-info { flex: 1; }
+    .cart-item-name { font-weight: 700; font-size: 0.95rem; }
+    .cart-item-price { color: var(--green); font-weight: 700; font-size: 0.9rem; }
+    .qty-ctrl { display: flex; align-items: center; gap: 0.4rem; }
+    .qty-btn {
+      background: white; border: 1.5px solid #ddd;
+      border-radius: 50%; width: 26px; height: 26px;
+      font-size: 1rem; cursor: pointer; display: flex;
+      align-items: center; justify-content: center; font-weight: 700;
+      transition: all 0.15s;
+    }
+    .qty-btn:hover { border-color: var(--green); color: var(--green); }
+    .qty-num { font-weight: 700; font-size: 0.95rem; min-width: 24px; text-align: center; }
+    .remove-item { background: none; border: none; color: #ccc; cursor: pointer; font-size: 1.1rem; }
+    .remove-item:hover { color: var(--red); }
+    .cart-footer {
+      padding: 1.2rem 1.5rem;
+      border-top: 1px solid #eee;
+      background: #fafafa;
+    }
+    .cart-total { display: flex; justify-content: space-between; font-weight: 800; font-size: 1.1rem; margin-bottom: 1rem; }
+    .checkout-btn {
+      width: 100%; background: var(--green);
+      color: white; border: none; border-radius: 50px;
+      padding: 14px; font-weight: 700; font-size: 1rem;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .checkout-btn:hover { background: var(--green-light); box-shadow: 0 6px 20px rgba(26,107,46,0.35); }
+
+    /* ── ORDER MODAL ── */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+      z-index: 400; display: none; align-items: center; justify-content: center;
+      padding: 1rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: white; border-radius: 20px;
+      width: 100%; max-width: 540px;
+      max-height: 90vh; overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      animation: slideUp 0.3s ease;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .modal-header {
+      padding: 1.5rem 1.5rem 1rem;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .modal-header h2 { font-size: 1.3rem; font-weight: 800; color: var(--green); }
+    .modal-body { padding: 1.5rem; }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block; font-weight: 700;
+      font-size: 0.9rem; color: #555;
+      margin-bottom: 0.4rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; padding: 11px 14px;
+      border: 1.5px solid #e0e0e0; border-radius: 10px;
+      font-family: 'Nunito', sans-serif; font-size: 0.95rem;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(26,107,46,0.1);
+    }
+    .order-summary {
+      background: var(--cream); border-radius: 12px;
+      padding: 1rem; margin-bottom: 1.2rem;
+    }
+    .order-summary h3 { font-size: 0.9rem; font-weight: 800; color: #555; margin-bottom: 0.7rem; }
+    .summary-item {
+      display: flex; justify-content: space-between;
+      font-size: 0.88rem; padding: 3px 0;
+    }
+    .summary-total {
+      display: flex; justify-content: space-between;
+      font-weight: 800; font-size: 1rem;
+      border-top: 1.5px dashed #ddd; margin-top: 8px; padding-top: 8px;
+      color: var(--green);
+    }
+    .submit-btn {
+      width: 100%; background: linear-gradient(135deg, var(--green) 0%, var(--green-light) 100%);
+      color: white; border: none; border-radius: 50px;
+      padding: 15px; font-weight: 800; font-size: 1rem;
+      cursor: pointer; transition: all 0.25s;
+      box-shadow: 0 4px 20px rgba(26,107,46,0.3);
+    }
+    .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(26,107,46,0.4); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    /* ── SUCCESS ── */
+    .success-screen {
+      text-align: center; padding: 3rem 1.5rem;
+      display: none;
+    }
+    .success-icon {
+      width: 80px; height: 80px; background: #e8f5e9;
+      border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; margin: 0 auto 1.5rem;
+      font-size: 2.5rem;
+    }
+    .success-screen h2 { color: var(--green); font-size: 1.6rem; margin-bottom: 0.5rem; }
+    .success-screen p { color: #777; font-size: 0.95rem; line-height: 1.6; }
+
+    /* ── WHY US ── */
+    .why { background: linear-gradient(135deg, var(--green) 0%, #0d3318 100%); color: white; }
+    .why .section-title { color: var(--yellow); }
+    .why .section-sub { color: rgba(255,255,255,0.7); }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+    .feature-card {
+      background: rgba(255,255,255,0.1); border-radius: 16px;
+      padding: 1.5rem; text-align: center;
+      border: 1px solid rgba(255,255,255,0.15);
+      transition: background 0.3s;
+    }
+    .feature-card:hover { background: rgba(255,255,255,0.18); }
+    .feature-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+    .feature-card h3 { font-weight: 800; margin-bottom: 0.4rem; font-size: 1rem; }
+    .feature-card p { font-size: 0.85rem; opacity: 0.8; line-height: 1.5; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: var(--cream); }
+    .reviews {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .review {
+      background: white; border-radius: 16px; padding: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+    .stars { color: var(--yellow); font-size: 1.1rem; margin-bottom: 0.7rem; }
+    .review-text { font-size: 0.92rem; color: #555; line-height: 1.6; margin-bottom: 1rem; }
+    .reviewer { display: flex; align-items: center; gap: 0.7rem; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; font-size: 1.4rem; background: var(--cream); display: flex; align-items: center; justify-content: center; }
+    .reviewer-name { font-weight: 700; font-size: 0.9rem; }
+    .reviewer-loc { font-size: 0.78rem; color: #aaa; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0d2410; color: rgba(255,255,255,0.75);
+      padding: 3rem 2rem 2rem;
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem; margin-bottom: 2rem;
+    }
+    .footer-brand .logo { font-size: 1.5rem; margin-bottom: 0.8rem; display: block; }
+    .footer-brand p { font-size: 0.85rem; line-height: 1.7; }
+    .footer-col h4 { color: white; font-weight: 800; margin-bottom: 1rem; }
+    .footer-col a { display: block; color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.88rem; margin-bottom: 0.5rem; }
+    .footer-col a:hover { color: var(--yellow); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 1.5rem; text-align: center;
+      font-size: 0.82rem;
+    }
+
+    /* ── FLOAT CART ── */
+    .float-cart {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 150;
+      background: var(--green); color: white;
+      border: none; border-radius: 50px;
+      padding: 14px 22px; font-weight: 700; font-size: 1rem;
+      cursor: pointer; box-shadow: 0 8px 24px rgba(26,107,46,0.4);
+      transition: all 0.25s; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .float-cart:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(26,107,46,0.5); }
+    .cart-count {
+      background: var(--yellow); color: var(--brown);
+      border-radius: 50%; width: 22px; height: 22px;
+      font-size: 0.75rem; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed; bottom: 6rem; right: 2rem; z-index: 500;
+      background: var(--green); color: white;
+      padding: 12px 22px; border-radius: 50px;
+      font-weight: 700; font-size: 0.9rem;
+      box-shadow: 0 6px 20px rgba(26,107,46,0.35);
+      transform: translateY(20px); opacity: 0;
+      transition: all 0.3s;
+      pointer-events: none;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ── NOTE BOX ── */
+    .setup-note {
+      background: #fff3cd; border: 2px solid var(--yellow);
+      border-radius: 12px; padding: 1.2rem 1.5rem;
+      margin: 2rem auto; max-width: 800px;
+      font-size: 0.88rem; line-height: 1.7;
+    }
+    .setup-note strong { color: var(--brown); }
+
+    @media (max-width: 600px) {
+      nav { display: none; }
+      .cart-sidebar { width: 100%; right: -100%; }
+      .hero h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">🍉 Fruit<span>Viet</span></div>
+    <nav>
+      <a href="#products">Sản phẩm</a>
+      <a href="#why">Về chúng tôi</a>
+      <a href="#reviews">Đánh giá</a>
+      <a href="#order">Đặt hàng</a>
+    </nav>
+    <button class="cart-btn" onclick="openCart()">🛒 Giỏ hàng (<span id="cart-count-header">0</span>)</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="hero-emoji">🍓</span>
+  <h1>Hoa Quả <span>Tươi Ngon</span><br/>Mỗi Ngày</h1>
+  <p>Hoa quả sạch nhập khẩu & nội địa, giao tận nhà trong 2 giờ tại Hà Nội và TP.HCM</p>
+  <div class="hero-actions">
+    <a href="#products" class="btn-primary">🛍️ Mua ngay</a>
+    <a href="#order" class="btn-outline">📞 Đặt hàng nhanh</a>
+  </div>
+</section>
+
+<!-- BADGES -->
+<div class="badges">
+  <div class="badges-inner">
+    <div class="badge">🚚 Giao hàng 2h</div>
+    <div class="badge">✅ Hoa quả sạch đảm bảo</div>
+    <div class="badge">🔄 Đổi trả nếu hỏng</div>
+    <div class="badge">📦 Đóng gói cẩn thận</div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products" class="products">
+  <div class="section-inner">
+    <h2 class="section-title">🛒 Sản Phẩm</h2>
+    <p class="section-sub">Hơn 30+ loại hoa quả tươi ngon, cập nhật theo mùa</p>
+
+    <div class="filter-tabs">
+      <button class="tab active" onclick="filterProducts('all',this)">Tất cả</button>
+      <button class="tab" onclick="filterProducts('nhap-khau',this)">🌍 Nhập khẩu</button>
+      <button class="tab" onclick="filterProducts('noi-dia',this)">🇻🇳 Nội địa</button>
+      <button class="tab" onclick="filterProducts('khuyen-mai',this)">🔥 Khuyến mãi</button>
+    </div>
+
+    <div class="grid" id="product-grid"></div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" class="why">
+  <div class="section-inner">
+    <h2 class="section-title">⭐ Tại Sao Chọn FruitViet?</h2>
+    <p class="section-sub">Cam kết chất lượng – Uy tín hàng đầu</p>
+    <div class="features">
+      <div class="feature-card">
+        <div class="feature-icon">🌿</div>
+        <h3>100% Sạch & Tươi</h3>
+        <p>Nhập hàng mỗi ngày, không tồn kho, đảm bảo độ tươi ngon tối đa</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🚚</div>
+        <h3>Giao Hàng 2 Giờ</h3>
+        <p>Đặt hàng trước 16h, nhận hàng ngay trong ngày tại Hà Nội & TP.HCM</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h3>Giá Tốt Nhất</h3>
+        <p>Nhập thẳng từ vườn và đại lý, không qua trung gian – giá luôn cạnh tranh</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎁</div>
+        <h3>Đóng Gói Đẹp</h3>
+        <p>Hộp quà, giỏ quà, đóng gói tặng quà theo yêu cầu – sang trọng, ý nghĩa</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3>Đặt Hàng Dễ</h3>
+        <p>Đặt online 24/7, thanh toán COD hoặc chuyển khoản, nhận hóa đơn qua email</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔄</div>
+        <h3>Bảo Đảm Hoàn Tiền</h3>
+        <p>Hàng hỏng, không đúng – hoàn tiền hoặc giao lại 100% không điều kiện</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="testimonials">
+  <div class="section-inner">
+    <h2 class="section-title">💬 Khách Hàng Nói Gì</h2>
+    <p class="section-sub">Hơn 5.000 khách hàng tin tưởng mỗi tháng</p>
+    <div class="reviews">
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Dâu tây Đà Lạt ngon tuyệt! Tươi, ngọt, không chua. Đặt lúc 10h, 12h đã có hàng tận cửa. Sẽ ủng hộ dài dài!"</p>
+        <div class="reviewer"><div class="avatar">👩</div><div><div class="reviewer-name">Nguyễn Thị Lan</div><div class="reviewer-loc">Hà Nội</div></div></div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Xoài Úc nhà này đỉnh thật, ăn vào biết ngay không phải hàng giả. Đóng gói cực kỳ cẩn thận, không bị dập gì cả."</p>
+        <div class="reviewer"><div class="avatar">👨</div><div><div class="reviewer-name">Trần Minh Khoa</div><div class="reviewer-loc">TP.HCM</div></div></div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Mua combo giỏ quà tặng sếp, mọi người khen rất đẹp và tươi. Giá hợp lý, ship nhanh. Recommend mạnh tay!"</p>
+        <div class="reviewer"><div class="avatar">👩</div><div><div class="reviewer-name">Phạm Hương Giang</div><div class="reviewer-loc">Hà Nội</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER SECTION -->
+<section id="order" style="background:#fff;">
+  <div class="section-inner" style="text-align:center; max-width:700px;">
+    <h2 class="section-title">📋 Đặt Hàng Nhanh</h2>
+    <p class="section-sub">Chọn hàng vào giỏ → Điền thông tin → Nhận hàng tận nhà</p>
+
+    <div class="setup-note">
+      <strong>⚠️ Dành cho chủ shop:</strong> Bạn cần thay <code>YOUR_GOOGLE_FORM_ACTION_URL</code> bên dưới bằng URL thực của Google Form. Xem hướng dẫn chi tiết trong file <strong>HUONG_DAN.md</strong> đi kèm.
+    </div>
+
+    <a href="#products" class="btn-primary" style="display:inline-block; margin-bottom:1rem;">🛍️ Chọn hàng vào giỏ ngay</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo">🍉 Fruit<span>Viet</span></span>
+      <p>Hoa quả tươi ngon mỗi ngày. Giao hàng nhanh, chất lượng đảm bảo tại Hà Nội & TP.HCM.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Sản phẩm</h4>
+      <a href="#">Hoa quả nội địa</a>
+      <a href="#">Hoa quả nhập khẩu</a>
+      <a href="#">Giỏ quà trái cây</a>
+      <a href="#">Combo theo mùa</a>
+    </div>
+    <div class="footer-col">
+      <h4>Liên hệ</h4>
+      <a href="#">📞 0912 345 678</a>
+      <a href="#">📧 order@fruitviet.vn</a>
+      <a href="#">📍 Hà Nội & TP.HCM</a>
+      <a href="#">⏰ 7h – 22h mỗi ngày</a>
+    </div>
+    <div class="footer-col">
+      <h4>Chính sách</h4>
+      <a href="#">Chính sách đổi trả</a>
+      <a href="#">Chính sách vận chuyển</a>
+      <a href="#">Bảo mật thông tin</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2025 FruitViet – Mọi quyền được bảo lưu.</div>
+</footer>
+
+<!-- FLOAT CART -->
+<button class="float-cart" onclick="openCart()" id="float-cart-btn" style="display:none;">
+  🛒 Giỏ hàng <span class="cart-count" id="cart-count-float">0</span>
+</button>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ Đã thêm vào giỏ!</div>
+
+<!-- CART OVERLAY & SIDEBAR -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header">
+    <h2>🛒 Giỏ hàng của bạn</h2>
+    <button class="close-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items-list">
+    <div class="cart-empty">Giỏ hàng trống 🧺<br/><small>Thêm sản phẩm để bắt đầu mua sắm</small></div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Tổng cộng:</span>
+      <span id="cart-total">0 ₫</span>
+    </div>
+    <button class="checkout-btn" onclick="openOrderModal()">🧾 Đặt hàng ngay →</button>
+  </div>
+</div>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="order-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>📋 Xác nhận đặt hàng</h2>
+      <button class="close-btn" onclick="closeOrderModal()">✕</button>
+    </div>
+
+    <!-- FORM SCREEN -->
+    <div class="modal-body" id="order-form-screen">
+      <div class="order-summary" id="order-summary-box"></div>
+
+      <!-- ✏️ THAY URL GOOGLE FORM CỦA BẠN VÀO ĐÂY -->
+      <form id="order-form" onsubmit="submitOrder(event)">
+        <div class="form-group">
+          <label>👤 Họ tên *</label>
+          <input type="text" id="f-name" placeholder="Nguyễn Văn A" required/>
+        </div>
+        <div class="form-group">
+          <label>📞 Số điện thoại *</label>
+          <input type="tel" id="f-phone" placeholder="0912 345 678" required/>
+        </div>
+        <div class="form-group">
+          <label>📍 Địa chỉ giao hàng *</label>
+          <input type="text" id="f-address" placeholder="Số nhà, đường, phường, quận, thành phố" required/>
+        </div>
+        <div class="form-group">
+          <label>🕐 Thời gian giao hàng</label>
+          <select id="f-time">
+            <option>Càng sớm càng tốt</option>
+            <option>7h – 12h</option>
+            <option>12h – 17h</option>
+            <option>17h – 22h</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>💳 Phương thức thanh toán</label>
+          <select id="f-payment">
+            <option>Tiền mặt khi nhận hàng (COD)</option>
+            <option>Chuyển khoản ngân hàng</option>
+            <option>Ví MoMo</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>📝 Ghi chú (không bắt buộc)</label>
+          <textarea id="f-note" rows="2" placeholder="Ghi chú đặc biệt, yêu cầu đóng gói quà tặng..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn" id="submit-btn">
+          🚀 Xác nhận đặt hàng
+        </button>
+        <p style="text-align:center; font-size:0.8rem; color:#aaa; margin-top:0.8rem;">
+          Đặt hàng = đồng ý với <a href="#" style="color:var(--green);">điều khoản dịch vụ</a>
+        </p>
+      </form>
+    </div>
+
+    <!-- SUCCESS SCREEN -->
+    <div class="success-screen" id="success-screen">
+      <div class="success-icon">✅</div>
+      <h2>Đặt hàng thành công!</h2>
+      <p>Cảm ơn bạn đã tin tưởng <strong>FruitViet</strong>!<br/>
+      Chúng tôi sẽ liên hệ xác nhận đơn hàng trong vòng <strong>15 phút</strong>.<br/>
+      Thông tin đơn hàng đã được gửi vào email của bạn.</p>
+      <br/>
+      <button class="btn-primary" onclick="closeOrderModal()" style="border:none; cursor:pointer;">🏠 Tiếp tục mua sắm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════
+//  CẤU HÌNH GOOGLE FORM
+//  Hướng dẫn chi tiết trong file HUONG_DAN.md
+// ════════════════════════════════════════════════════
+const GOOGLE_FORM_CONFIG = {
+  actionUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdOHOQ-1NQD3lVuPnltNQOHW9tHa805P15aOftgV3PWWgTc_Q/formResponse",
+  fields: {
+    name:      "entry.1883140497",
+    phone:     "entry.1669807869",
+    address:   "entry.486148270",
+    time:      "entry.1608921622",
+    payment:   "entry.362781091",
+    note:      "entry.403132084",
+    products:  "entry.1075789327",
+    total:     "entry.525211882",
+  }
+};
+
+// ════════════════════════════════════════════════════
+//  DỮ LIỆU SẢN PHẨM
+// ════════════════════════════════════════════════════
+const products = [
+  { id:1, name:"Dâu tây Đà Lạt", emoji:"🍓", desc:"Ngọt thơm, tươi hái, size lớn", price:89000, unit:"hộp 500g", cat:"noi-dia", bg:"bg3", sale:true, origin:"🇻🇳 Đà Lạt" },
+  { id:2, name:"Xoài Úc vàng",   emoji:"🥭", desc:"Xoài cát không xơ, thơm ngậy", price:180000, unit:"kg", cat:"nhap-khau", bg:"bg1", origin:"🇦🇺 Úc" },
+  { id:3, name:"Nho đen Mỹ",     emoji:"🍇", desc:"Nho không hạt, căng mọng ngọt", price:220000, unit:"túi 500g", cat:"nhap-khau", bg:"bg5", origin:"🇺🇸 Mỹ" },
+  { id:4, name:"Cam Vinh",        emoji:"🍊", desc:"Vỏ mỏng, nhiều nước, ngọt đậm", price:45000, unit:"kg", cat:"noi-dia", bg:"bg1", sale:true, origin:"🇻🇳 Nghệ An" },
+  { id:5, name:"Táo Envy NZ",    emoji:"🍎", desc:"Giòn, ngọt thanh, size jumbo", price:95000, unit:"quả", cat:"nhap-khau", bg:"bg3", origin:"🇳🇿 New Zealand" },
+  { id:6, name:"Sầu riêng Ri6",  emoji:"🟡", desc:"Cơm vàng kem, hạt lép, béo ngậy", price:350000, unit:"kg", cat:"noi-dia", bg:"bg6", origin:"🇻🇳 Miền Nam" },
+  { id:7, name:"Cherry Mỹ đỏ",   emoji:"🍒", desc:"Quả to căng, ngọt đậm, ít chua", price:380000, unit:"hộp 500g", cat:"nhap-khau", bg:"bg3", sale:true, origin:"🇺🇸 Mỹ" },
+  { id:8, name:"Thanh long đỏ",  emoji:"🔴", desc:"Ruột đỏ tươi, ngọt nhẹ, đẹp mắt", price:35000, unit:"quả", cat:"noi-dia", bg:"bg3", origin:"🇻🇳 Long An" },
+  { id:9, name:"Kiwi vàng NZ",   emoji:"🥝", desc:"Ngọt lịm, thơm, mềm mịn ít chua", price:68000, unit:"quả", cat:"nhap-khau", bg:"bg2", origin:"🇳🇿 New Zealand" },
+  { id:10, name:"Bơ Booth 034",  emoji:"🥑", desc:"Bơ sáp dẻo, béo thơm, chín đều", price:55000, unit:"quả", cat:"noi-dia", bg:"bg2", origin:"🇻🇳 Đắk Lắk" },
+  { id:11, name:"Lê Hàn Quốc",   emoji:"🍐", desc:"Giòn ngọt, size siêu to, ít chua", price:120000, unit:"quả", cat:"nhap-khau", bg:"bg2", origin:"🇰🇷 Hàn Quốc" },
+  { id:12, name:"Dưa lưới Nhật", emoji:"🍈", desc:"Ngọt thơm đặc biệt, ruột cam đẹp", price:450000, unit:"quả 1.5kg", cat:"nhap-khau", bg:"bg6", origin:"🇯🇵 Nhật Bản" },
+  { id:13, name:"Vải thiều BH",  emoji:"🔴", desc:"Mọng nước, ngọt thơm, hạt nhỏ", price:75000, unit:"kg", cat:"noi-dia", bg:"bg3", sale:true, origin:"🇻🇳 Bắc Giang" },
+  { id:14, name:"Nhãn lồng HP",  emoji:"🫐", desc:"Cùi dày, ngọt đậm, thơm đặc trưng", price:65000, unit:"kg", cat:"noi-dia", bg:"bg6", origin:"🇻🇳 Hưng Yên" },
+  { id:15, name:"Blueberry Mỹ",  emoji:"🫐", desc:"Chống oxy hoá, ngọt chua hài hòa", price:195000, unit:"hộp 250g", cat:"nhap-khau", bg:"bg4", origin:"🇺🇸 Mỹ" },
+  { id:16, name:"Mít Thái không hạt", emoji:"🟡", desc:"Múi vàng, giòn, thơm, không hạt", price:55000, unit:"kg", cat:"noi-dia", bg:"bg6", sale:true, origin:"🇻🇳 Miền Nam" },
+];
+
+// ════════════════════════════════════════════════════
+//  GIỎ HÀNG
+// ════════════════════════════════════════════════════
+let cart = [];
+
+function formatPrice(p) {
+  return p.toLocaleString('vi-VN') + ' ₫';
+}
+
+function renderProducts(filter = 'all') {
+  const grid = document.getElementById('product-grid');
+  const filtered = filter === 'all' ? products
+    : filter === 'khuyen-mai' ? products.filter(p => p.sale)
+    : products.filter(p => p.cat === filter);
+
+  grid.innerHTML = filtered.map(p => `
+    <div class="card" data-cat="${p.cat}">
+      <div class="card-img ${p.bg}">
+        <span>${p.emoji}</span>
+        ${p.sale ? '<span class="card-badge">🔥 SALE</span>' : ''}
+        <span class="card-origin">${p.origin}</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">${p.name}</div>
+        <div class="card-desc">${p.desc}</div>
+        <div class="card-footer">
+          <div class="price">${formatPrice(p.price)}<small>/${p.unit}</small></div>
+          <button class="add-btn" onclick="addToCart(${p.id})" title="Thêm vào giỏ">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterProducts(cat, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  const existing = cart.find(x => x.id === id);
+  if (existing) existing.qty++;
+  else cart.push({ ...p, qty: 1 });
+  updateCartUI();
+  showToast(`✅ Đã thêm ${p.name}`);
+}
+
+function updateCartUI() {
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+
+  // Header count
+  document.getElementById('cart-count-header').textContent = count;
+  // Float btn
+  document.getElementById('cart-count-float').textContent = count;
+  document.getElementById('float-cart-btn').style.display = count > 0 ? 'flex' : 'none';
+  // Total
+  document.getElementById('cart-total').textContent = formatPrice(total);
+
+  // Cart list
+  const list = document.getElementById('cart-items-list');
+  if (cart.length === 0) {
+    list.innerHTML = '<div class="cart-empty">Giỏ hàng trống 🧺<br/><small>Thêm sản phẩm để bắt đầu mua sắm</small></div>';
+    return;
+  }
+  list.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <span class="cart-item-emoji">${item.emoji}</span>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">${formatPrice(item.price * item.qty)}</div>
+      </div>
+      <div class="qty-ctrl">
+        <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+        <span class="qty-num">${item.qty}</span>
+        <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+        <button class="remove-item" onclick="removeItem(${item.id})">🗑</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(x => x.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
+  updateCartUI();
+}
+
+function removeItem(id) {
+  cart = cart.filter(x => x.id !== id);
+  updateCartUI();
+}
+
+function openCart() {
+  document.getElementById('cart-sidebar').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+}
+function closeCart() {
+  document.getElementById('cart-sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+}
+
+// ════════════════════════════════════════════════════
+//  ĐẶT HÀNG + GỬI GOOGLE FORM
+// ════════════════════════════════════════════════════
+function openOrderModal() {
+  if (cart.length === 0) { showToast('⚠️ Giỏ hàng đang trống!'); return; }
+  closeCart();
+
+  // Build summary
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById('order-summary-box').innerHTML = `
+    <h3>🛒 Đơn hàng của bạn</h3>
+    ${cart.map(i => `<div class="summary-item"><span>${i.emoji} ${i.name} ×${i.qty}</span><span>${formatPrice(i.price*i.qty)}</span></div>`).join('')}
+    <div class="summary-total"><span>Tổng cộng</span><span>${formatPrice(total)}</span></div>
+  `;
+  document.getElementById('order-form-screen').style.display = 'block';
+  document.getElementById('success-screen').style.display = 'none';
+  document.getElementById('order-modal').classList.add('open');
+}
+
+function closeOrderModal() {
+  document.getElementById('order-modal').classList.remove('open');
+}
+
+async function submitOrder(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Đang gửi đơn hàng...';
+
+  const name    = document.getElementById('f-name').value;
+  const phone   = document.getElementById('f-phone').value;
+  const address = document.getElementById('f-address').value;
+  const time    = document.getElementById('f-time').value;
+  const payment = document.getElementById('f-payment').value;
+  const note    = document.getElementById('f-note').value;
+  const total   = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const productsList = cart.map(i => `${i.name} x${i.qty} (${formatPrice(i.price*i.qty)})`).join(' | ');
+
+  const cfg = GOOGLE_FORM_CONFIG;
+
+  // Kiểm tra đã cấu hình chưa
+  if (cfg.actionUrl === "YOUR_GOOGLE_FORM_ACTION_URL") {
+    // Chế độ DEMO – hiện thành công giả
+    console.log("DEMO MODE – Dữ liệu đơn hàng:", { name, phone, address, time, payment, note, productsList, total: formatPrice(total) });
+    showSuccess();
+    return;
+  }
+
+  // Gửi thực lên Google Form
+  const formData = new FormData();
+  formData.append(cfg.fields.name,     name);
+  formData.append(cfg.fields.phone,    phone);
+  formData.append(cfg.fields.address,  address);
+  formData.append(cfg.fields.time,     time);
+  formData.append(cfg.fields.payment,  payment);
+  formData.append(cfg.fields.note,     note);
+  formData.append(cfg.fields.products, productsList);
+  formData.append(cfg.fields.total,    formatPrice(total));
+
+  try {
+    await fetch(cfg.actionUrl, { method: 'POST', body: formData, mode: 'no-cors' });
+    showSuccess();
+  } catch (err) {
+    // no-cors thường throw nhưng vẫn gửi được
+    showSuccess();
+  }
+}
+
+function showSuccess() {
+  document.getElementById('order-form-screen').style.display = 'none';
+  document.getElementById('success-screen').style.display = 'block';
+  cart = [];
+  updateCartUI();
+}
+
+// ════════════════════════════════════════════════════
+//  TOAST
+// ════════════════════════════════════════════════════
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ════════════════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════════════════
+renderProducts();
+</script>
+</body>
+</html>
